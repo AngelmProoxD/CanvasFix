@@ -17,3 +17,4 @@ You can also change the plist file in the 'File box' since it simply acts as a p
 
 https://github.com/user-attachments/assets/562ea25f-0650-4d11-b804-f39f691799c7
 
+Thanks to [lostfnm](https://github.com/lostfnm/) for hotd0g, [rooootdev](https://github.com/rooootdev/) for blobswap (from which I borrowed some code), [Apple](https://github.com/apple) for iOS and com.apple.iokit.IOMobileGraphicsFamily.plist
