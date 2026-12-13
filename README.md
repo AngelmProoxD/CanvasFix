@@ -2,3 +2,12 @@
 Using https://github.com/lostfnm/hotd0g to edit the iOS canvas size, to enable correct status bar geometry when using the Dynamic Island on a notched device
 
 You need to import this to Xcode and sign it yourself, then sideload. For some reason, you have to write to /private/var/mobile/Library first, then to /private/var/mobile/Library/Preferences/com.apple.iokit.IOMobileGraphicsFamily.plist
+
+Make sure that Hotd0gShim.m and Hotd0gShim.h are in the Xcode project when you build it
+
+You need to reboot after having changed the canvas size
+Tested iPhone 17e 27.2.1. In theory iOS 17-27.3RC are supported.
+
+https://www.reddit.com/r/shortcuts/comments/yojpu3/here_are_all_iphone_screenshot_resolutions/
+You may wish to refer to this list of iOS resolutions
+
