@@ -9,5 +9,6 @@ You need to reboot after having changed the canvas size
 Tested iPhone 17e 27.2.1. In theory iOS 17-27.3RC are supported.
 
 https://www.reddit.com/r/shortcuts/comments/yojpu3/here_are_all_iphone_screenshot_resolutions/
+
 You may wish to refer to this list of iOS resolutions
 
