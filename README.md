@@ -14,3 +14,4 @@ https://www.reddit.com/r/shortcuts/comments/yojpu3/here_are_all_iphone_screensho
 
 You may wish to refer to this list of iOS resolutions
 
+You can also change the plist file in the 'File box' since it simply acts as a plist editor, as long as the file is under a hotd0g supported path
