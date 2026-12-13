@@ -6,7 +6,9 @@ You need to import this to Xcode and sign it yourself, then sideload. For some r
 Make sure that Hotd0gShim.m and Hotd0gShim.h are in the Xcode project when you build it
 
 You need to reboot after having changed the canvas size
-Tested iPhone 17e 27.2.1. In theory iOS 17-27.3RC are supported.
+Tested iPhone 17e 27.2.1. 
+
+In theory iOS 17-27.3RC are supported.
 
 https://www.reddit.com/r/shortcuts/comments/yojpu3/here_are_all_iphone_screenshot_resolutions/
 
