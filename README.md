@@ -10,8 +10,10 @@ Tested iPhone 17e 27.2.1.
 
 In theory iOS 17-27.3RC are supported.
 
-https://www.reddit.com/r/shortcuts/comments/yojpu3/here_are_all_iphone_screenshot_resolutions/
-
-You may wish to refer to this list of iOS resolutions
+You may wish to refer to [this](https://www.reddit.com/r/shortcuts/comments/yojpu3/here_are_all_iphone_screenshot_resolutions/) list of iOS resolutions
 
 You can also change the plist file in the 'File box' since it simply acts as a plist editor, as long as the file is under a hotd0g supported path
+
+
+https://github.com/user-attachments/assets/562ea25f-0650-4d11-b804-f39f691799c7
+
