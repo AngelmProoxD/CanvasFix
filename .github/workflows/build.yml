@@ -1,66 +1,83 @@
 
-name: Build CanvasFix
+name: Build CanvasFix IPA
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: macos-latest
 
     steps:
-      - name: Download source
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Check Xcode
         run: |
           xcodebuild -version
-          xcodebuild -list -project CanvasApp/CanvasFix.xcodeproj
 
-      - name: Detect scheme
+      - name: Detect project scheme
         id: scheme
         run: |
-          xcodebuild -list -project CanvasApp/CanvasFix.xcodeproj -json > project.json
+          xcodebuild -list \
+            -project CanvasApp/CanvasFix.xcodeproj \
+            -json > project.json
+
           SCHEME=$(python3 -c "
           import json
           d=json.load(open('project.json'))
-          p=d.get('project', {})
-          s=p.get('schemes', [])
-          print('CanvasFix' if 'CanvasFix' in s else (s[0] if s else ''))
+          schemes=d.get('project', {}).get('schemes', [])
+          print('CanvasFix' if 'CanvasFix' in schemes else (schemes[0] if schemes else ''))
           ")
+
           if [ -z "$SCHEME" ]; then
-            echo "No Xcode scheme found"
+            echo "ERROR: No shared Xcode scheme found"
             exit 1
           fi
-          echo "name=$SCHEME" >> "$GITHUB_OUTPUT"
-          echo "Using scheme: $SCHEME"
 
-      - name: Build for iPad
+          echo "name=$SCHEME" >> "$GITHUB_OUTPUT"
+          echo "Detected scheme: $SCHEME"
+
+      - name: Build CanvasFix
         run: |
           xcodebuild \
             -project CanvasApp/CanvasFix.xcodeproj \
             -scheme "${{ steps.scheme.outputs.name }}" \
-            -sdk iphoneos \
             -configuration Release \
+            -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             build
 
-      - name: Package app
+      - name: Create IPA
         run: |
           APP=$(find build/Build/Products/Release-iphoneos \
             -maxdepth 1 -type d -name '*.app' | head -n 1)
+
           if [ -z "$APP" ]; then
-            echo "No .app was generated"
+            echo "ERROR: No .app file generated"
             exit 1
           fi
-          ditto -c -k --sequesterRsrc --keepParent "$APP" CanvasFix.zip
 
-      - name: Upload compiled app
+          mkdir Payload
+          cp -R "$APP" Payload/
+
+          /usr/bin/ditto -c -k \
+            --sequesterRsrc \
+            --keepParent \
+            Payload CanvasFix.ipa
+
+          echo "IPA successfully created"
+
+      - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CanvasFix-build
-          path: CanvasFix.zip
+          name: CanvasFix-IPA
+          path: CanvasFix.ipa
           if-no-files-found: error
+          retention-days: 7
